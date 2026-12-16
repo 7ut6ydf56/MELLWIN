@@ -1,3 +1,4 @@
+
 name: Build MELLWIN APK
 
 on:
@@ -9,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,15 +33,15 @@ jobs:
 
       - name: Extract project
         run: |
-          mkdir project
+          mkdir -p project
           unzip -q MELLWIN_Android_Project*.zip -d project
 
       - name: Build APK
-        working-directory: project
+        working-directory: project/MELLWIN_Android_Project
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MELLWIN-debug-apk
-          path: project/**/build/outputs/apk/debug/*.apk
+          path: project/MELLWIN_Android_Project/app/build/outputs/apk/debug/*.apk
